@@ -1,0 +1,16 @@
+# SOPS configuration
+# Replace with your actual age public key
+
+creation_rules:
+  # Default rule - encrypt everything
+  - age: >-
+      age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p
+    
+  # Environment-specific rules
+  # - path_regex: \.prod\.yaml$
+  #   age: >-
+  #     age1productionkey...
+  #
+  # - path_regex: \.dev\.yaml$
+  #   age: >-
+  #     age1developmentkey...

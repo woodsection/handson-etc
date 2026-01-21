@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-app
+  namespace: argocd
+spec:
+  project: default
+  
+  source:
+    # Git repository
+    repoURL: https://github.com/argoproj/argocd-example-apps.git
+    targetRevision: HEAD
+    path: guestbook
+  
+  destination:
+    # Target cluster (in-cluster)
+    server: https://kubernetes.default.svc
+    namespace: default
+  
+  # Sync policy - manual
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

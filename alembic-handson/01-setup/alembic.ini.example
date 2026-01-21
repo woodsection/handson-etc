@@ -1,0 +1,75 @@
+# Alembic Configuration
+# Copy this to alembic.ini and modify as needed
+
+[alembic]
+# Path to migration scripts
+script_location = alembic
+
+# Template for migration file names
+# file_template = %%(rev)s_%%(slug)s
+
+# Timezone for migration revision timestamps
+# timezone =
+
+# Max characters in revision slug
+# truncate_slug_length = 40
+
+# Set to 'true' to run "revision --autogenerate" with --sql
+# revision_environment = false
+
+# Set to 'true' for offline migration mode
+# sourceless = false
+
+# Version table name
+# version_table = alembic_version
+
+# Version path separator
+# version_path_separator = os  # Use os.pathsep
+
+# Database URL - can be overridden in env.py
+# For SQLite (development):
+sqlalchemy.url = sqlite:///./app.db
+
+# For PostgreSQL (production):
+# sqlalchemy.url = postgresql://user:password@localhost/dbname
+
+[post_write_hooks]
+# Post-write hooks (e.g., run black on migrations)
+# hooks = black
+# black.type = console_scripts
+# black.entrypoint = black
+# black.options = -q
+
+[loggers]
+keys = root,sqlalchemy,alembic
+
+[handlers]
+keys = console
+
+[formatters]
+keys = generic
+
+[logger_root]
+level = WARN
+handlers = console
+qualname =
+
+[logger_sqlalchemy]
+level = WARN
+handlers =
+qualname = sqlalchemy.engine
+
+[logger_alembic]
+level = INFO
+handlers =
+qualname = alembic
+
+[handler_console]
+class = StreamHandler
+args = (sys.stderr,)
+level = NOTSET
+formatter = generic
+
+[formatter_generic]
+format = %(levelname)-5.5s [%(name)s] %(message)s
+datefmt = %H:%M:%S

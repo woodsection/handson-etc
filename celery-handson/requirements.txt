@@ -1,0 +1,12 @@
+# Celery and Redis
+celery[redis]==5.3.6
+redis==5.0.1
+
+# Monitoring
+flower==2.0.1
+
+# Testing
+pytest==8.0.0
+
+# For real-world examples
+requests==2.31.0

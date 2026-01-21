@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-app
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  
+  source:
+    # Points to directory containing Application yamls
+    repoURL: https://github.com/YOUR_ORG/YOUR_GITOPS_REPO.git
+    targetRevision: HEAD
+    path: apps  # Directory with Application manifests
+  
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd  # Applications are created in argocd namespace
+  
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-with-config
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: configured-app
+  template:
+    metadata:
+      labels:
+        app: configured-app
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.24-alpine
+          ports:
+            - containerPort: 80
+          
+          # Environment variables from ConfigMap
+          envFrom:
+            - configMapRef:
+                name: app-config
+          
+          # Individual env vars from Secret
+          env:
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: password
+          
+          # Mount ConfigMap as file
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+            - name: secret-volume
+              mountPath: /etc/secrets
+              readOnly: true
+      
+      volumes:
+        # ConfigMap as volume
+        - name: config-volume
+          configMap:
+            name: app-config
+            items:
+              - key: nginx.conf
+                path: default.conf
+        
+        # Secret as volume
+        - name: secret-volume
+          secret:
+            secretName: app-secret
